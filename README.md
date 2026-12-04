@@ -16,6 +16,17 @@ own folders. Turkish is under `tr/`.
 - `brand.html` — the approved identity and its current downloads.
 - `tr/` — the generated Turkish copies of all five pages.
 
+`install` is the stable installer entry point. It is a plain shell wrapper, not
+an HTML page: it downloads the latest stable release's `bootstrap.sh` from
+GitHub and runs it with the caller's arguments. The wrapper never selects a
+prerelease and never executes the moving `main` branch. The bootstrap still
+verifies the signed release manifest before opening the TUI. Keep the command
+short and stable:
+
+```bash
+curl -fsSL https://getsealforge.com/install | sudo bash
+```
+
 The primary navigation has four destinations, ordered for normal users first.
 The brand kit and the GitHub organisation remain in the footer. Every page
 shares the same local fonts, theme control and responsive stylesheet. Content
