@@ -47,7 +47,7 @@ const menus = {
         }
         if (file === 'usage.html') {
           const labels = await page.locator('#admin strong, #sign strong').allTextContents();
-          check(`${language}/usage: current Clients menu`, language === 'en' ? labels.includes('Clients') && !labels.includes('API Clients') : labels.includes('İstemciler'));
+          check(`${language}/usage: current Clients menu`, labels.includes('Clients') && !labels.includes('API Clients'));
           check(`${language}/usage: no parenthesized English labels`, language !== 'tr' || labels.every(label => !/\([^)]*[A-Za-z][^)]*\)/.test(label)));
           const gap = await page.locator('#troubleshooting .doc-table + .guide-grid').evaluate(grid => grid.getBoundingClientRect().top - grid.previousElementSibling.getBoundingClientRect().bottom);
           check(`${language}/usage: space after status table`, gap >= 32);
