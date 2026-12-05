@@ -54,7 +54,7 @@ const menus = {
           const groups = await page.locator('#troubleshooting [data-status-group]').evaluateAll(items => items.map(item => item.dataset.statusGroup));
           check(`${language}/usage: statuses grouped by action`, ['ready', 'progress', 'attention', 'closed'].every(group => groups.includes(group)));
           const statuses = await page.locator('.status-table code').allTextContents();
-          check(`${language}/usage: exact API status values`, ['ReadyForDownload', 'Created', 'Queued', 'Processing', 'AwaitingAdminApproval', 'BlockedByTokenState', 'Failed', 'Cancelled', 'Expired'].every(value => statuses.includes(value)));
+          check(`${language}/usage: exact API status values`, ['ReadyForDownload', 'Created', 'Queued', 'Processing', 'PendingApproval', 'AwaitingPin', 'BlockedByTokenState', 'Failed', 'Cancelled', 'Rejected', 'Expired'].every(value => statuses.includes(value)));
         }
         await page.close();
       }
